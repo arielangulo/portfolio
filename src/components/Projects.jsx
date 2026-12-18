@@ -9,8 +9,8 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <div className="section-head">
-          <span className="section-tag">{ui.sections.projects}</span>
+        <div className="section-head reveal">
+          <span className="section-tag"><span className="section-num">03</span>{ui.sections.projects}</span>
           <span className="section-rule" />
         </div>
         <div className="projects__grid">

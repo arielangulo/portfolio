@@ -10,6 +10,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ProjectCaseStudy from "./pages/ProjectCaseStudy";
 import Head from "./components/Head";
+import Reveal from "./components/Reveal";
 
 function Home() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <Head />
+      <Reveal />
       <Nav />
       <main>
         <Routes>

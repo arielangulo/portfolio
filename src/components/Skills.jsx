@@ -8,13 +8,13 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <div className="container">
-        <div className="section-head">
-          <span className="section-tag">{ui.sections.skills}</span>
+        <div className="section-head reveal">
+          <span className="section-tag"><span className="section-num">04</span>{ui.sections.skills}</span>
           <span className="section-rule" />
         </div>
         <div className="skills__grid">
           {skills.groups.map((g) => (
-            <div className="card skills__card" key={g.key}>
+            <div className="card skills__card reveal" key={g.key}>
               <h3 className="skills__label">{g.label}</h3>
               <div className="tag-row">
                 {g.items.map((s) => (
@@ -27,14 +27,22 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="certs">
+        <div className="certs reveal">
           <h3 className="skills__label">{ui.sections.certifications}</h3>
           <ul className="certs__list">
             {certifications.map((c) => (
               <li key={c.name} className="certs__item">
-                <span className="certs__dot" aria-hidden="true" />
-                <span>{c.name}</span>
-                <span className="tag">{c.status}</span>
+                <span className={`certs__dot ${c.done ? "certs__dot--done" : ""}`} aria-hidden="true" />
+                <span>
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noreferrer">
+                      {c.name}
+                    </a>
+                  ) : (
+                    c.name
+                  )}
+                </span>
+                <span className={`tag ${c.done ? "tag--done" : ""}`}>{c.status}</span>
               </li>
             ))}
           </ul>

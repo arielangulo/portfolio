@@ -8,13 +8,13 @@ export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <div className="section-head">
-          <span className="section-tag">{ui.sections.experience}</span>
+        <div className="section-head reveal">
+          <span className="section-tag"><span className="section-num">02</span>{ui.sections.experience}</span>
           <span className="section-rule" />
         </div>
         <ul className="timeline">
           {experience.map((item, i) => (
-            <li className="timeline__item" key={i}>
+            <li className="timeline__item reveal" key={i}>
               <div className="timeline__marker" aria-hidden="true" />
               <div className="timeline__content">
                 <div className="timeline__head">

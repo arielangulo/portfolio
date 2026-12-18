@@ -8,11 +8,11 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <div className="section-head">
-          <span className="section-tag">{ui.sections.profile}</span>
+        <div className="section-head reveal">
+          <span className="section-tag"><span className="section-num">01</span>{ui.sections.profile}</span>
           <span className="section-rule" />
         </div>
-        <div className="about__grid">
+        <div className="about__grid reveal">
           <h2 className="about__lede">{about.lede}</h2>
           <div className="about__body">
             {about.paragraphs.map((p, i) => (

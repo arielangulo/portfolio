@@ -8,11 +8,11 @@ export default function Contact() {
   return (
     <section id="contact" className="section section--contact">
       <div className="container">
-        <div className="section-head">
-          <span className="section-tag">{ui.sections.contact}</span>
+        <div className="section-head reveal">
+          <span className="section-tag"><span className="section-num">05</span>{ui.sections.contact}</span>
           <span className="section-rule" />
         </div>
-        <div className="contact__panel card">
+        <div className="contact__panel card reveal">
           <h2 className="contact__title">{ui.contact.title}</h2>
           <p className="contact__text">{ui.contact.text}</p>
           <div className="contact__links">

@@ -254,9 +254,11 @@ export const content = {
         skills: "Skills",
         contact: "Contacto",
         cv: "Ver CV",
+        menu: "Menú",
       },
       hero: {
-        eyebrowSuffix: "Disponible para roles cloud",
+        eyebrowSuffix: "Cloud & Networking",
+        badge: "AWS Certified Solutions Architect – Associate",
         viewProjects: "Ver proyectos",
         contactMe: "Contactarme",
       },
@@ -289,14 +291,14 @@ export const content = {
       },
       contact: {
         title: "Contacto",
-        text: "Busco activamente oportunidades como Cloud Engineer / Cloud Support Engineer, en infraestructura y automatización de redes en la nube. Si hay una posición abierta o un proyecto donde pueda aportar, contáctenme.",
+        text: "¿Querés hablar de cloud, redes o de un proyecto web? Escribime por correo o LinkedIn y te respondo.",
       },
       footer: {
         built: "",
       },
     },
     profile: {
-      role: "Estudiante de Ingeniería Informática · Aspirante a Cloud Engineer",
+      role: "Cloud Services Engineer en Akamai · Estudiante de Ingeniería Informática",
       tagline:
         "Construyo y automatizo infraestructura — de redes a la nube — con foco en AWS.",
     },
@@ -305,10 +307,18 @@ export const content = {
       paragraphs: [
         "Estoy terminando la carrera de Ingeniería Informática (el título se otorga al concluir la Licenciatura) con experiencia práctica en redes, automatización e infraestructura cloud, ganada en mi pasantía en NIC Costa Rica / CRIX, el punto de intercambio de tráfico del país.",
         "Esa experiencia me llevó también a brindar acompañamiento remoto a NIC Brasil y TIGO CR para la instalación y configuración de Akvorado, incluyendo una guía de instalación propia — confirmando que el análisis de tráfico de red es una necesidad compartida por varios ISPs e IXPs, no un caso aislado.",
-        "Actualmente enfocado en certificarme como AWS Solutions Architect – Associate (SAA-C03), como parte de mi camino hacia Cloud Engineering.",
+        "Hoy trabajo en Akamai como Cloud Services Engineer, dando soporte técnico a Akamai Guardicore Segmentation. Certificado como AWS Solutions Architect – Associate (SAA-C03). Sigo construyendo mi camino hacia Cloud Engineering, con foco en Linux, automatización e infraestructura como código.",
       ],
     },
     experience: [
+      {
+        role: "Cloud Services Engineer",
+        org: "Akamai Technologies",
+        period: "Dic 2026 - presente",
+        description:
+          "Technical Support Engineer en el equipo de Cloud Services. Soporte técnico de Akamai Guardicore Segmentation, la plataforma de microsegmentación de Akamai, en entornos Linux.",
+        tags: ["Linux", "Redes", "Seguridad", "Soporte técnico"],
+      },
       {
         role: "Pasante",
         org: "NIC Costa Rica",
@@ -325,7 +335,7 @@ export const content = {
           key: "cloud",
           label: "Cloud",
           items: [
-            "AWS (SAA-C03 en proceso de certificación)",
+            "AWS (certificado SAA-C03)",
             "IAM",
             "EC2 / S3 básico",
             "Arquitectura cloud",
@@ -369,7 +379,9 @@ export const content = {
     certifications: [
       {
         name: "AWS Certified Solutions Architect – Associate (SAA-C03)",
-        status: "En preparación",
+        status: "Certificado",
+        done: true,
+        url: "https://www.credly.com/badges/4aa7a380-6ab6-4b7d-bd3e-b3d687e5d009",
       },
     ],
   },
@@ -383,9 +395,11 @@ export const content = {
         skills: "Skills",
         contact: "Contact",
         cv: "Resume",
+        menu: "Menu",
       },
       hero: {
-        eyebrowSuffix: "Open to cloud roles",
+        eyebrowSuffix: "Cloud & Networking",
+        badge: "AWS Certified Solutions Architect – Associate",
         viewProjects: "View projects",
         contactMe: "Get in touch",
       },
@@ -418,14 +432,14 @@ export const content = {
       },
       contact: {
         title: "Contact",
-        text: "I'm actively looking for opportunities as a Cloud Engineer / Cloud Support Engineer, in cloud infrastructure and network automation. If you have an open role or a project where I could contribute, get in touch.",
+        text: "Want to talk cloud, networking, or a web project? Reach out by email or LinkedIn and I'll get back to you.",
       },
       footer: {
         built: "",
       },
     },
     profile: {
-      role: "Computer Science Engineering Student · Aspiring Cloud Engineer",
+      role: "Cloud Services Engineer at Akamai · Computer Science Engineering student",
       tagline:
         "I build and automate infrastructure — from networking to the cloud — with a focus on AWS.",
     },
@@ -434,10 +448,18 @@ export const content = {
       paragraphs: [
         "I'm finishing my degree in Computer Science Engineering (the title is granted upon completing the graduate-level Licenciatura), with hands-on experience in networking, automation, and cloud infrastructure gained during my internship at NIC Costa Rica / CRIX, the country's traffic exchange point.",
         "That experience also led me to provide remote guidance to NIC Brasil and TIGO CR on installing and configuring Akvorado, including an installation guide I wrote myself — confirming that network traffic analysis is a need shared across multiple ISPs and IXPs, not an isolated case.",
-        "Currently focused on earning the AWS Solutions Architect – Associate certification (SAA-C03), as part of my path toward Cloud Engineering.",
+        "Today I work at Akamai as a Cloud Services Engineer, providing technical support for Akamai Guardicore Segmentation. AWS Certified Solutions Architect – Associate (SAA-C03). I keep building my path toward Cloud Engineering, focusing on Linux, automation, and infrastructure as code.",
       ],
     },
     experience: [
+      {
+        role: "Cloud Services Engineer",
+        org: "Akamai Technologies",
+        period: "Dec 2026 - present",
+        description:
+          "Technical Support Engineer on the Cloud Services team, supporting Akamai Guardicore Segmentation, Akamai's microsegmentation platform, in Linux environments.",
+        tags: ["Linux", "Networking", "Security", "Technical support"],
+      },
       {
         role: "Intern",
         org: "NIC Costa Rica",
@@ -454,7 +476,7 @@ export const content = {
           key: "cloud",
           label: "Cloud",
           items: [
-            "AWS (SAA-C03 in progress)",
+            "AWS (SAA-C03 certified)",
             "IAM",
             "EC2 / S3 basics",
             "Cloud architecture",
@@ -498,7 +520,9 @@ export const content = {
     certifications: [
       {
         name: "AWS Certified Solutions Architect – Associate (SAA-C03)",
-        status: "In progress",
+        status: "Certified",
+        done: true,
+        url: "https://www.credly.com/badges/4aa7a380-6ab6-4b7d-bd3e-b3d687e5d009",
       },
     ],
   },

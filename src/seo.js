@@ -5,8 +5,8 @@ import { meta, content } from "./data/content.js";
 export const SITE_URL = "https://www.arielangulo.com";
 
 const descriptions = {
-  en: `${meta.fullName} — cloud and networking in Costa Rica. AWS Certified Solutions Architect – Associate. Projects in CI/CD, network traffic analysis and web development.`,
-  es: `${meta.fullName} — cloud y redes en Costa Rica. AWS Certified Solutions Architect – Associate. Proyectos de CI/CD, análisis de tráfico de red y desarrollo web.`,
+  en: `${meta.fullName} — Cloud Services Engineer at Akamai, Costa Rica. AWS Certified Solutions Architect – Associate. Projects in CI/CD, network traffic analysis and web development.`,
+  es: `${meta.fullName} — Cloud Services Engineer en Akamai, Costa Rica. AWS Certified Solutions Architect – Associate. Proyectos de CI/CD, análisis de tráfico de red y desarrollo web.`,
 };
 
 export function routesFor() {
@@ -57,7 +57,8 @@ export function personJsonLd() {
     alternateName: meta.name,
     url: SITE_URL + "/",
     image: SITE_URL + meta.photo,
-    jobTitle: "Cloud & Networking",
+    jobTitle: "Cloud Services Engineer",
+    worksFor: { "@type": "Organization", name: "Akamai Technologies" },
     address: { "@type": "PostalAddress", addressCountry: "CR" },
     sameAs: [meta.linkedin, meta.github],
   };

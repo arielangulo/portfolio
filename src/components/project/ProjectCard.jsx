@@ -12,7 +12,7 @@ export default function ProjectCard({ project, labels }) {
   const { slug, title, status, image, imageFit, featured, summary, tech, links } = project;
 
   return (
-    <article className={`card project-card ${featured ? "project-card--featured" : ""}`}>
+    <article className={`card project-card reveal ${featured ? "project-card--featured" : ""}`}>
       <div className="project-card__head">
         <Link to={path(`/projects/${slug}`)} className="project-card__title-link">
           <h3>{title}</h3>

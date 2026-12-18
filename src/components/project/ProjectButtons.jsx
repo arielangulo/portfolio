@@ -13,10 +13,12 @@ export default function ProjectButtons({ slug, links, labels, variant = "card" }
 
   return (
     <div className="project-buttons">
-      <Link to={path(`/projects/${slug}`)} className={`${size} btn-solid`}>
-        <FiBookOpen aria-hidden="true" />
-        {labels.caseStudy}
-      </Link>
+      {variant !== "hero" && (
+        <Link to={path(`/projects/${slug}`)} className={`${size} btn-solid`}>
+          <FiBookOpen aria-hidden="true" />
+          {labels.caseStudy}
+        </Link>
+      )}
       {links?.site && (
         <a href={links.site} target="_blank" rel="noreferrer" className={size}>
           <FiGlobe aria-hidden="true" />
