@@ -298,16 +298,16 @@ export const content = {
       },
     },
     profile: {
-      role: "Cloud Services Engineer en Akamai · Bachiller en Ingeniería Informática",
+      role: "Ingeniero Informático · Cloud Services Engineer en Akamai",
       tagline:
-        "Construyo y automatizo infraestructura — de redes a la nube — con foco en AWS.",
+        "Construyo y automatizo infraestructura, de las redes a la nube.",
     },
     about: {
       lede: "De redes a la nube: me interesa la infraestructura que sostiene todo lo demás.",
       paragraphs: [
         "Soy bachiller en Ingeniería Informática y estoy cursando la Licenciatura, con experiencia práctica en redes, automatización e infraestructura cloud, ganada en mi pasantía en NIC Costa Rica / CRIX, el punto de intercambio de tráfico del país.",
         "Esa experiencia me llevó también a brindar acompañamiento remoto a NIC Brasil y TIGO CR para la instalación y configuración de Akvorado, incluyendo una guía de instalación propia — confirmando que el análisis de tráfico de red es una necesidad compartida por varios ISPs e IXPs, no un caso aislado.",
-        "Hoy trabajo en Akamai como Cloud Services Engineer, dando soporte técnico a Akamai Guardicore Segmentation. Certificado como AWS Solutions Architect – Associate (SAA-C03). Sigo construyendo mi camino hacia Cloud Engineering, con foco en Linux, automatización e infraestructura como código.",
+        "Hoy trabajo en Akamai como Cloud Services Engineer. Certificado como AWS Solutions Architect – Associate (SAA-C03). Sigo construyendo mi camino hacia Cloud Engineering, con foco en Linux, automatización e infraestructura como código.",
       ],
     },
     experience: [
@@ -316,7 +316,7 @@ export const content = {
         org: "Akamai Technologies",
         period: "Dic 2026 - presente",
         description:
-          "Technical Support Engineer en el equipo de Cloud Services. Soporte técnico de Akamai Guardicore Segmentation, la plataforma de microsegmentación de Akamai, en entornos Linux.",
+          "Technical Support Engineer en el equipo de Cloud Services, en entornos Linux.",
         tags: ["Linux", "Redes", "Seguridad", "Soporte técnico"],
       },
       {
@@ -439,16 +439,16 @@ export const content = {
       },
     },
     profile: {
-      role: "Cloud Services Engineer at Akamai · B.S. in Computer Science Engineering",
+      role: "Computer Science Engineer · Cloud Services Engineer at Akamai",
       tagline:
-        "I build and automate infrastructure — from networking to the cloud — with a focus on AWS.",
+        "I build and automate infrastructure, from networking to the cloud.",
     },
     about: {
       lede: "From networking to the cloud: I care about the infrastructure that holds everything else up.",
       paragraphs: [
         "I hold a bachelor's degree in Computer Science Engineering and I'm currently completing the Licenciatura (a graduate-level degree), with hands-on experience in networking, automation, and cloud infrastructure gained during my internship at NIC Costa Rica / CRIX, the country's traffic exchange point.",
         "That experience also led me to provide remote guidance to NIC Brasil and TIGO CR on installing and configuring Akvorado, including an installation guide I wrote myself — confirming that network traffic analysis is a need shared across multiple ISPs and IXPs, not an isolated case.",
-        "Today I work at Akamai as a Cloud Services Engineer, providing technical support for Akamai Guardicore Segmentation. AWS Certified Solutions Architect – Associate (SAA-C03). I keep building my path toward Cloud Engineering, focusing on Linux, automation, and infrastructure as code.",
+        "Today I work at Akamai as a Cloud Services Engineer. AWS Certified Solutions Architect – Associate (SAA-C03). I keep building my path toward Cloud Engineering, focusing on Linux, automation, and infrastructure as code.",
       ],
     },
     experience: [
@@ -457,7 +457,7 @@ export const content = {
         org: "Akamai Technologies",
         period: "Dec 2026 - present",
         description:
-          "Technical Support Engineer on the Cloud Services team, supporting Akamai Guardicore Segmentation, Akamai's microsegmentation platform, in Linux environments.",
+          "Technical Support Engineer on the Cloud Services team, working in Linux environments.",
         tags: ["Linux", "Networking", "Security", "Technical support"],
       },
       {
