@@ -39,7 +39,7 @@ export const meta = {
   fullName: "Ariel Angulo Méndez",
   location: "Costa Rica",
   email: "arielangulomendez@gmail.com",
-  linkedin: "https://www.linkedin.com/in/ariel-angulo-méndez-b407013a2/",
+  linkedin: "https://www.linkedin.com/in/ariel-angulo-mendez",
   github: "https://github.com/arielangulo",
   cvUrl: "/docs/CV_Ariel_Angulo_EN.pdf",
   cvUrlEs: "/docs/CV_Ariel_Angulo_ES.pdf",
