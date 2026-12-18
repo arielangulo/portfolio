@@ -298,14 +298,14 @@ export const content = {
       },
     },
     profile: {
-      role: "Cloud Services Engineer en Akamai · Estudiante de Ingeniería Informática",
+      role: "Cloud Services Engineer en Akamai · Bachiller en Ingeniería Informática",
       tagline:
         "Construyo y automatizo infraestructura — de redes a la nube — con foco en AWS.",
     },
     about: {
       lede: "De redes a la nube: me interesa la infraestructura que sostiene todo lo demás.",
       paragraphs: [
-        "Estoy terminando la carrera de Ingeniería Informática (el título se otorga al concluir la Licenciatura) con experiencia práctica en redes, automatización e infraestructura cloud, ganada en mi pasantía en NIC Costa Rica / CRIX, el punto de intercambio de tráfico del país.",
+        "Soy bachiller en Ingeniería Informática y estoy cursando la Licenciatura, con experiencia práctica en redes, automatización e infraestructura cloud, ganada en mi pasantía en NIC Costa Rica / CRIX, el punto de intercambio de tráfico del país.",
         "Esa experiencia me llevó también a brindar acompañamiento remoto a NIC Brasil y TIGO CR para la instalación y configuración de Akvorado, incluyendo una guía de instalación propia — confirmando que el análisis de tráfico de red es una necesidad compartida por varios ISPs e IXPs, no un caso aislado.",
         "Hoy trabajo en Akamai como Cloud Services Engineer, dando soporte técnico a Akamai Guardicore Segmentation. Certificado como AWS Solutions Architect – Associate (SAA-C03). Sigo construyendo mi camino hacia Cloud Engineering, con foco en Linux, automatización e infraestructura como código.",
       ],
@@ -439,14 +439,14 @@ export const content = {
       },
     },
     profile: {
-      role: "Cloud Services Engineer at Akamai · Computer Science Engineering student",
+      role: "Cloud Services Engineer at Akamai · B.S. in Computer Science Engineering",
       tagline:
         "I build and automate infrastructure — from networking to the cloud — with a focus on AWS.",
     },
     about: {
       lede: "From networking to the cloud: I care about the infrastructure that holds everything else up.",
       paragraphs: [
-        "I'm finishing my degree in Computer Science Engineering (the title is granted upon completing the graduate-level Licenciatura), with hands-on experience in networking, automation, and cloud infrastructure gained during my internship at NIC Costa Rica / CRIX, the country's traffic exchange point.",
+        "I hold a bachelor's degree in Computer Science Engineering and I'm currently completing the Licenciatura (a graduate-level degree), with hands-on experience in networking, automation, and cloud infrastructure gained during my internship at NIC Costa Rica / CRIX, the country's traffic exchange point.",
         "That experience also led me to provide remote guidance to NIC Brasil and TIGO CR on installing and configuring Akvorado, including an installation guide I wrote myself — confirming that network traffic analysis is a need shared across multiple ISPs and IXPs, not an isolated case.",
         "Today I work at Akamai as a Cloud Services Engineer, providing technical support for Akamai Guardicore Segmentation. AWS Certified Solutions Architect – Associate (SAA-C03). I keep building my path toward Cloud Engineering, focusing on Linux, automation, and infrastructure as code.",
       ],
