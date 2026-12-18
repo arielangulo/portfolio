@@ -1,10 +1,24 @@
 import { useMemo, useCallback } from "react";
-import Particles, { useParticlesProvider } from "@tsparticles/react";
+import Particles, { ParticlesProvider, useParticlesProvider } from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
 
 // Fondo de partículas conectadas: se lee como una topología de red /
 // mapa de tráfico, coherente con el perfil de networking + cloud.
-// El engine (loadSlim) se registra una sola vez en App.jsx vía ParticlesProvider.
+// El provider envuelve solo el fondo: si envolviera toda la app, nada se
+// renderizaría hasta cargar el engine (y el prerender saldría vacío).
+const initEngine = async (engine) => {
+  await loadSlim(engine);
+};
+
 export default function NetworkField() {
+  return (
+    <ParticlesProvider init={initEngine}>
+      <Field />
+    </ParticlesProvider>
+  );
+}
+
+function Field() {
   const { loaded } = useParticlesProvider();
 
   const options = useMemo(

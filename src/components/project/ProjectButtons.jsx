@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 import { FiBookOpen, FiGlobe, FiGithub, FiFileText } from "react-icons/fi";
 
 // Botones reutilizables de proyecto. Cada uno aparece solo si aplica:
@@ -7,11 +8,12 @@ import { FiBookOpen, FiGlobe, FiGithub, FiFileText } from "react-icons/fi";
 // - GitHub: solo si links.github existe
 // - Documentación: solo si links.docs existe
 export default function ProjectButtons({ slug, links, labels, variant = "card" }) {
+  const { path } = useLanguage();
   const size = variant === "hero" ? "btn" : "btn btn--sm";
 
   return (
     <div className="project-buttons">
-      <Link to={`/projects/${slug}`} className={`${size} btn-solid`}>
+      <Link to={path(`/projects/${slug}`)} className={`${size} btn-solid`}>
         <FiBookOpen aria-hidden="true" />
         {labels.caseStudy}
       </Link>

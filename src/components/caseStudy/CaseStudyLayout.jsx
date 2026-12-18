@@ -10,14 +10,16 @@ import LessonsSection from "./LessonsSection";
 import TechStackSection from "./TechStackSection";
 import ProjectGallery from "./ProjectGallery";
 import Section from "./Section";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function CaseStudyLayout({ project, labels }) {
+  const { path } = useLanguage();
   const { title, status, summary, tech, links, slug, caseStudy } = project;
 
   return (
     <article className="case-study">
       <div className="container">
-        <Link to="/#projects" className="case-study__back">
+        <Link to={path("/") + "#projects"} className="case-study__back">
           {labels.back}
         </Link>
 

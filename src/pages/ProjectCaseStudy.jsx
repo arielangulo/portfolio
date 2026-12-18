@@ -6,7 +6,7 @@ import CaseStudyLayout from "../components/caseStudy/CaseStudyLayout";
 
 export default function ProjectCaseStudy() {
   const { slug } = useParams();
-  const { lang } = useLanguage();
+  const { lang, path } = useLanguage();
   const { projects, ui } = content[lang];
   const project = projects.find((p) => p.slug === slug);
 
@@ -19,7 +19,7 @@ export default function ProjectCaseStudy() {
       <div className="container case-study__not-found">
         <h1>{ui.project.notFoundTitle}</h1>
         <p>{ui.project.notFoundText}</p>
-        <Link to="/" className="btn btn-solid">
+        <Link to={path("/")} className="btn btn-solid">
           {ui.project.back}
         </Link>
       </div>

@@ -4,7 +4,8 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const { lang, toggleLang } = useLanguage();
+  const { lang, toggleLang, path } = useLanguage();
+  const home = path("/");
   const t = content[lang].ui;
 
   useEffect(() => {
@@ -14,17 +15,17 @@ export default function Nav() {
   }, []);
 
   const links = [
-    { href: "/#about", label: t.nav.profile },
-    { href: "/#experience", label: t.nav.experience },
-    { href: "/#projects", label: t.nav.projects },
-    { href: "/#skills", label: t.nav.skills },
-    { href: "/#contact", label: t.nav.contact },
+    { href: `${home}#about`, label: t.nav.profile },
+    { href: `${home}#experience`, label: t.nav.experience },
+    { href: `${home}#projects`, label: t.nav.projects },
+    { href: `${home}#skills`, label: t.nav.skills },
+    { href: `${home}#contact`, label: t.nav.contact },
   ];
 
   return (
     <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
       <div className="container nav__inner">
-        <nav className="nav__links" aria-label="Navegación principal">
+        <nav className="nav__links" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
           {links.map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
@@ -42,7 +43,7 @@ export default function Nav() {
             <span className="lang-toggle__sep">/</span>
             <span className={lang === "en" ? "is-active" : ""}>EN</span>
           </button>
-          <a className="btn nav__cta" href={meta.cvUrl}>
+          <a className="btn nav__cta" href={lang === "es" ? meta.cvUrlEs : meta.cvUrl}>
             {t.nav.cv}
           </a>
         </div>

@@ -17,10 +17,10 @@ export default function Hero() {
         <div className="hero__identity">
           {meta.photo && (
             <div className="hero__photo">
-              <img src={meta.photo} alt={meta.name} />
+              <img src={meta.photo} alt={meta.fullName} />
             </div>
           )}
-          <h1 className="hero__title">{meta.name}</h1>
+          <h1 className="hero__title">{meta.fullName}</h1>
         </div>
         <p className="hero__role">{profile.role}</p>
         <p className="hero__tagline">{profile.tagline}</p>
