@@ -4,16 +4,18 @@ export default function ChallengeSection({ title, challenges, labels }) {
   if (!challenges || challenges.length === 0) return null;
   return (
     <Section title={title}>
-      <div className="challenge-list">
-        {challenges.map((c, i) => (
-          <div className="challenge-item card" key={i}>
-            <p className="challenge-item__label">{labels.problem}</p>
+      {challenges.map((c, i) => (
+        <div className="challenge" key={i}>
+          <div>
+            <h3>{labels.problem}</h3>
             <p>{c.problem}</p>
-            <p className="challenge-item__label">{labels.solution}</p>
+          </div>
+          <div>
+            <h3>{labels.solution}</h3>
             <p>{c.solution}</p>
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </Section>
   );
 }

@@ -11,7 +11,7 @@ export default function ProjectCaseStudy() {
   const project = projects.find((p) => p.slug === slug);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" }); // sin el scroll suave global
   }, [slug]);
 
   if (!project) {
