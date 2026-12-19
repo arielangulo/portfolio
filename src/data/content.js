@@ -13,8 +13,13 @@
 //   summary: "Resumen de 2-4 líneas para la card (vista rápida).",
 //   image: "/projects/archivo.png" | null,
 //   imageFit: "contain" | "cover",     // default "contain" (logos), "cover" para screenshots anchos
-//   featured: true | false,            // ocupa 2 columnas en la grilla (opcional)
-//   tech: ["React", "Node.js"],        // se buscan íconos en techIcons.js por nombre exacto
+//   featured: true | false,            // true: va como equipo en el rack, con su cable (máximo 3,
+//                                       // en el orden de esta lista). false: va en "Más proyectos".
+//   rackLabel: "CRIX.CR",              // rótulo corto del equipo (opcional; si falta, usa el título)
+//   imageBg: "dark" | "light",         // fondo detrás del logo (opcional, default "dark")
+//   mosaic: ["sFlow", "Akvorado"],     // en vez de `image`: mosaico de piezas (opcional)
+//   flow: ["Push a main", "crix.cr"],  // pasos de la arquitectura, en orden (opcional)
+//   tech: ["React", "Node.js"],        // tecnologías, de la más a la menos importante
 //   links: {
 //     site: "https://tu-sitio.com" | null,   // si existe, aparece el botón "Sitio web"
 //     github: "https://github.com/..." | null, // si existe, aparece el botón "GitHub"
@@ -44,6 +49,7 @@ export const meta = {
   cvUrl: "/docs/CV_Ariel_Angulo_EN.pdf",
   cvUrlEs: "/docs/CV_Ariel_Angulo_ES.pdf",
   photo: "/profile.jpg",
+  photoWebp: "/profile.webp",
 };
 
 const projectsEs = [
@@ -53,11 +59,13 @@ const projectsEs = [
     status: "En producción",
     summary:
       "Sitio web oficial de CRIX.CR, el punto de intercambio de tráfico de Costa Rica. Construido en Next.js con PostgreSQL, con CI/CD automatizado de punta a punta.",
-    image: "/projects/5.png",
+    rackLabel: "CRIX.CR",
+    image: "/projects/crix.webp",
     imageFit: "contain",
-    featured: false,
+    featured: true,
     tech: ["Next.js", "PostgreSQL", "CI/CD", "Microsoft Entra ID"],
     links: { site: "https://crix.cr", github: null, docs: null }, // agregá la URL cuando esté público
+    flow: ["Push a main", "GitHub Actions", "Runner self-hosted", "crix.cr"],
     caseStudy: {
       objective:
         "NIC Costa Rica necesitaba un sitio institucional para CRIX.CR, el punto de intercambio de tráfico del país, que comunicara claramente qué es un IXP, quiénes participan y cómo unirse.",
@@ -88,11 +96,13 @@ const projectsEs = [
     status: "Piloto técnico",
     summary:
       "Pipeline propio, diseñado e implementado en solitario, para analizar el consumo de tráfico de CDNs entre los miembros de NIC Costa Rica, usando Akvorado, ClickHouse y Python.",
-    image: "/projects/akvorado.jpeg",
-    imageFit: "cover",
-    featured: false,
+    rackLabel: "Akvorado",
+    image: null,
+    mosaic: ["sFlow", "Akvorado", "ClickHouse", "Python"],
+    featured: true,
     tech: ["Akvorado", "ClickHouse", "Python", "Docker", "Linux", "sFlow"],
     links: { site: null, github: null, docs: "/docs/akvorado-guia-instalacion.pdf" }, // agregá la URL cuando esté público
+    flow: ["Flujos sFlow", "Akvorado", "ClickHouse", "Reportes en Python"],
     caseStudy: {
       objective:
         "NIC Costa Rica necesitaba una forma de medir el consumo de tráfico de CDNs específicos entre sus ISPs miembros (Tigo, Telecable, Cabletica, entre otros), como base para reportes periódicos de consumo.",
@@ -123,11 +133,14 @@ const projectsEs = [
     status: "Publicado",
     summary:
       "Sitio web corporativo para un negocio de adiestramiento canino en Costa Rica, con más de 30 años de experiencia. React + Vite, con integración de Google Maps y WhatsApp.",
-    image: "/projects/Montesuma Logo.png",
+    rackLabel: "Montesuma",
+    image: "/projects/montesuma.webp",
     imageFit: "contain",
-    featured: false,
+    imageBg: "light",
+    featured: true,
     tech: ["React", "Vite", "JavaScript"],
     links: { site: "https://adiestramientomontesuma.com", github: "https://github.com/arielangulo/Adiestramiento_Montesuma" },
+    flow: ["React + Vite", "Vercel", "Dominio propio"],
     caseStudy: {
       objective:
         "Adiestramiento Montesuma, un negocio con más de 30 años de trayectoria, necesitaba presencia web para mostrar sus servicios y facilitar el contacto con clientes potenciales.",
@@ -152,11 +165,13 @@ const projectsEn = [
     status: "In production",
     summary:
       "Official website for CRIX.CR, Costa Rica's traffic exchange point. Built with Next.js and PostgreSQL, with fully automated CI/CD.",
-    image: "/projects/5.png",
+    rackLabel: "CRIX.CR",
+    image: "/projects/crix.webp",
     imageFit: "contain",
-    featured: false,
+    featured: true,
     tech: ["Next.js", "PostgreSQL", "CI/CD", "Microsoft Entra ID"],
     links: { site: "https://crix.cr", github: null },
+    flow: ["Push to main", "GitHub Actions", "Self-hosted runner", "crix.cr"],
     caseStudy: {
       objective:
         "NIC Costa Rica needed an institutional site for CRIX.CR, the country's traffic exchange point, that clearly communicates what an IXP is, who participates, and how to join.",
@@ -187,11 +202,13 @@ const projectsEn = [
     status: "Technical pilot",
     summary:
       "A pipeline I designed and built solo to analyze CDN traffic consumption across NIC Costa Rica members, using Akvorado, ClickHouse, and Python.",
-    image: "/projects/akvorado.jpeg",
-    imageFit: "cover",
-    featured: false,
+    rackLabel: "Akvorado",
+    image: null,
+    mosaic: ["sFlow", "Akvorado", "ClickHouse", "Python"],
+    featured: true,
     tech: ["Akvorado", "ClickHouse", "Python", "Docker", "Linux", "sFlow"],
     links: { site: null, github: null },
+    flow: ["sFlow flows", "Akvorado", "ClickHouse", "Python reports"],
     caseStudy: {
       objective:
         "NIC Costa Rica needed a way to measure CDN traffic consumption across its ISP members (Tigo, Telecable, Cabletica, among others), as the basis for periodic consumption reports.",
@@ -222,11 +239,14 @@ const projectsEn = [
     status: "Published",
     summary:
       "Full website for Adiestramiento Montesuma, a Costa Rican dog training company with over 30 years of experience. Built with React + Vite, with Google Maps and WhatsApp integration.",
-    image: "/projects/Montesuma Logo.png",
+    rackLabel: "Montesuma",
+    image: "/projects/montesuma.webp",
     imageFit: "contain",
-    featured: false,
+    imageBg: "light",
+    featured: true,
     tech: ["React", "Vite", "JavaScript"],
     links: { site: "https://adiestramientomontesuma.com", github: "https://github.com/arielangulo/Adiestramiento_Montesuma" },
+    flow: ["React + Vite", "Vercel", "Custom domain"],
     caseStudy: {
       objective:
         "Adiestramiento Montesuma, a company with over 30 years of experience, needed a web presence to showcase its services and make it easy for potential clients to reach out.",
@@ -255,9 +275,11 @@ export const content = {
         contact: "Contacto",
         cv: "Ver CV",
         menu: "Menú",
+        toDark: "Cambiar a tema oscuro",
+        skip: "Ir al contenido",
+        toLight: "Cambiar a tema claro",
       },
       hero: {
-        eyebrowSuffix: "Cloud & Networking",
         badge: "AWS Certified Solutions Architect – Associate",
         viewProjects: "Ver proyectos",
         contactMe: "Contactarme",
@@ -266,6 +288,7 @@ export const content = {
         profile: "Perfil",
         experience: "Experiencia",
         projects: "Proyectos",
+        moreProjects: "Más proyectos",
         skills: "Skills",
         contact: "Contacto",
         certifications: "Certificaciones",
@@ -290,15 +313,12 @@ export const content = {
         notFoundText: "No existe ningún proyecto con esa dirección.",
       },
       contact: {
-        title: "Contacto",
-        text: "¿Querés hablar de cloud, redes o de un proyecto web? Escribime por correo o LinkedIn y te respondo.",
-      },
-      footer: {
-        built: "",
+        title: "Hablemos de cloud, redes o de un proyecto web.",
+        text: "Escribime por correo o LinkedIn y te respondo.",
       },
     },
     profile: {
-      role: "Ingeniero Informático · Cloud Services Engineer en Akamai",
+      role: "Ingeniero Informático y Cloud Services Engineer en Akamai.",
       tagline:
         "Construyo y automatizo infraestructura, de las redes a la nube.",
     },
@@ -396,9 +416,11 @@ export const content = {
         contact: "Contact",
         cv: "Resume",
         menu: "Menu",
+        toDark: "Switch to dark theme",
+        skip: "Skip to content",
+        toLight: "Switch to light theme",
       },
       hero: {
-        eyebrowSuffix: "Cloud & Networking",
         badge: "AWS Certified Solutions Architect – Associate",
         viewProjects: "View projects",
         contactMe: "Get in touch",
@@ -407,6 +429,7 @@ export const content = {
         profile: "Profile",
         experience: "Experience",
         projects: "Projects",
+        moreProjects: "More projects",
         skills: "Skills",
         contact: "Contact",
         certifications: "Certifications",
@@ -431,15 +454,12 @@ export const content = {
         notFoundText: "There's no project at that address.",
       },
       contact: {
-        title: "Contact",
-        text: "Want to talk cloud, networking, or a web project? Reach out by email or LinkedIn and I'll get back to you.",
-      },
-      footer: {
-        built: "",
+        title: "Let's talk cloud, networking, or a web project.",
+        text: "Reach out by email or LinkedIn and I'll get back to you.",
       },
     },
     profile: {
-      role: "Computer Science Engineer · Cloud Services Engineer at Akamai",
+      role: "Computer Science Engineer and Cloud Services Engineer at Akamai.",
       tagline:
         "I build and automate infrastructure, from networking to the cloud.",
     },
