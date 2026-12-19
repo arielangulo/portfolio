@@ -86,8 +86,8 @@ main:focus { outline: none; } /* destino del enlace para saltar, no un control *
   .only-dark { display: contents; }
   .only-light { display: none; }
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) { .only-light { display: contents; } .only-dark { display: none; } }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) { .only-light { display: none; } .only-dark { display: contents; } }
+:root[data-theme="light"] { .only-light { display: contents; } .only-dark { display: none; } }
+:root[data-theme="dark"] { .only-light { display: none; } .only-dark { display: contents; } }
 
 ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--ease); }
 

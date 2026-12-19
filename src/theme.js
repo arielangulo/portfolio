@@ -1,43 +1,42 @@
 // Tema claro/oscuro. Por defecto sigue al sistema; el botón fija una preferencia
-// para este sitio. El valor vive en <meta name="color-scheme"> y el CSS lo lee
-// con :has(), así que sin JS igual funciona la preferencia del sistema.
+// para este sitio en <html data-theme>. Sin JS sigue funcionando la del sistema.
 const KEY = "color-scheme";
-const meta = () => document.querySelector('meta[name="color-scheme"]');
 // Color de la barra del navegador en móvil: [claro, oscuro], iguales a --bg.
 const BAR = ["#e1e4ea", "#05191c"];
-const paintBar = () => {
-  const forced = { light: 0, dark: 1 }[meta().content];
+
+function apply(theme) {
+  const root = document.documentElement;
+  if (theme) root.dataset.theme = theme;
+  else delete root.dataset.theme;
+  document.querySelector('meta[name="color-scheme"]').content = theme ?? "light dark";
+  const forced = { light: 0, dark: 1 }[theme];
   document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => (m.content = BAR[forced ?? i]));
-};
+  window.dispatchEvent(new Event("themechange"));
+}
 const system = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 export function isDark() {
-  const v = meta()?.content;
-  return v === "dark" || (v !== "light" && system().matches);
+  const { theme } = document.documentElement.dataset;
+  return theme ? theme === "dark" : system().matches;
 }
 
 export function toggleTheme() {
   const next = isDark() ? "light" : "dark";
   // Si coincide con el sistema se vuelve a "seguir al sistema".
   const follows = (next === "dark") === system().matches;
-  meta().content = follows ? "light dark" : next;
-  paintBar();
   try {
     if (follows) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, next);
   } catch {
     // Sin almacenamiento, el cambio vale solo para esta visita.
   }
-  window.dispatchEvent(new Event("themechange"));
+  apply(follows ? null : next);
 }
 
 export function onThemeChange(cb) {
   const run = () => cb(isDark());
   const fromOtherTab = (e) => {
-    if (e.key !== KEY) return;
-    meta().content = e.newValue ?? "light dark";
-    paintBar();
-    window.dispatchEvent(new Event("themechange"));
+    if (e.key === KEY) apply(e.newValue);
   };
   const mq = system();
   window.addEventListener("themechange", run);

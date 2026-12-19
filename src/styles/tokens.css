@@ -1,5 +1,5 @@
 /* Dos temas con los mismos nombres: porcelana (claro) y petróleo (oscuro).
-   Siguen al sistema; src/theme.js puede fijar uno cambiando el <meta>. */
+   Siguen al sistema; src/theme.js puede fijar uno con data-theme en <html>. */
 :root {
   color-scheme: light dark;
 
@@ -49,5 +49,5 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
