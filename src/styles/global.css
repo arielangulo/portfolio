@@ -76,7 +76,7 @@ main:focus { outline: none; } /* destino del enlace para saltar, no un control *
 .text-link:hover { text-decoration-color: currentColor; }
 
 .status { display: flex; align-items: center; gap: 0.55rem; font-size: var(--fs-sm); color: var(--ink-dim); }
-.status::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c, var(--accent)); }
+.status::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c, var(--c1)); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
 

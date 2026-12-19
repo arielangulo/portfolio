@@ -12,6 +12,7 @@
 //   status: "..." | null,
 //   summary: "Resumen de 2-4 líneas para la card (vista rápida).",
 //   image: "/projects/archivo.png" | null,
+//   imageAlt: "Qué se ve en la imagen",  // opcional; si falta, usa el título
 //   imageFit: "contain" | "cover",     // default "contain" (logos), "cover" para screenshots anchos
 //   featured: true | false,            // true: va como equipo en el rack, con su cable (máximo 3,
 //                                       // en el orden de esta lista). false: va en "Más proyectos".
@@ -97,8 +98,9 @@ const projectsEs = [
     summary:
       "Pipeline propio, diseñado e implementado en solitario, para analizar el consumo de tráfico de CDNs entre los miembros de NIC Costa Rica, usando Akvorado, ClickHouse y Python.",
     rackLabel: "Akvorado",
-    image: null,
-    mosaic: ["sFlow", "Akvorado", "ClickHouse", "Python"],
+    image: "/projects/akvorado.webp",
+    imageAlt: "Tráfico de 24 horas por AS de origen, en Akvorado",
+    imageFit: "cover",
     featured: true,
     tech: ["Akvorado", "ClickHouse", "Python", "Docker", "Linux", "sFlow"],
     links: { site: null, github: null, docs: "/docs/akvorado-guia-instalacion.pdf" }, // agregá la URL cuando esté público
@@ -123,7 +125,7 @@ const projectsEs = [
         "Pipeline técnico completo y validado: Akvorado recolectando flujos correctamente, datos consultables en ClickHouse y reportes generándose vía scripts en Python. No llegó a operar en producción continua con datos reales de facturación por una decisión de priorización del equipo, no por una limitación técnica del pipeline.",
       lessons:
         "Trabajar solo en un pipeline de datos de red de principio a fin —desde la recolección hasta el reporte— me dio una base sólida en observabilidad de tráfico y en cómo estructurar sistemas de datos de networking con bases orientadas a analítica.",
-      gallery: [],
+      gallery: ["/projects/akvorado.webp"],
       heroImage: null,
     },
   },
@@ -203,8 +205,9 @@ const projectsEn = [
     summary:
       "A pipeline I designed and built solo to analyze CDN traffic consumption across NIC Costa Rica members, using Akvorado, ClickHouse, and Python.",
     rackLabel: "Akvorado",
-    image: null,
-    mosaic: ["sFlow", "Akvorado", "ClickHouse", "Python"],
+    image: "/projects/akvorado.webp",
+    imageAlt: "24 hours of traffic by source AS, in Akvorado",
+    imageFit: "cover",
     featured: true,
     tech: ["Akvorado", "ClickHouse", "Python", "Docker", "Linux", "sFlow"],
     links: { site: null, github: null },
@@ -229,7 +232,7 @@ const projectsEn = [
         "A complete, validated technical pipeline: Akvorado correctly collecting flows, data queryable in ClickHouse, and reports generated via Python scripts. It didn't reach continuous production on real billing data due to a team prioritization decision, not a technical limitation of the pipeline.",
       lessons:
         "Building a networking data pipeline solo, end to end — from collection to reporting — gave me a solid foundation in traffic observability and in structuring networking data systems with analytics-oriented databases.",
-      gallery: [],
+      gallery: ["/projects/akvorado.webp"],
       heroImage: null,
     },
   },

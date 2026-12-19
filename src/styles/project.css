@@ -48,7 +48,7 @@
 .media--light { background: #fff; }
 .media img { width: auto; max-width: 62%; max-height: 62%; height: auto; object-fit: contain; }
 .media--light img { max-height: clamp(9rem, 18vw, 18rem); }
-.media--cover img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; }
+.media--cover img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; object-position: left; } /* en un gráfico, el eje queda a la vista */
 .media--mosaic { grid-template-columns: 1fr 1fr; place-items: stretch; gap: 2px; background: color-mix(in oklab, var(--mosaic) 70%, #000); --mosaic: light-dark(#2457f5, #17595a); color: #fff; }
 .media--mosaic li { display: grid; align-content: end; padding: clamp(0.8rem, 1.6vw, 1.5rem); background: var(--mosaic); font-size: clamp(1.15rem, 0.9rem + 1.1vw, 2rem); line-height: 1.1; letter-spacing: -0.03em; }
 .media--mosaic li:nth-child(3n + 2) { background: color-mix(in oklab, var(--mosaic) 86%, #000); }
