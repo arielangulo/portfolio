@@ -1,40 +1,31 @@
-import { Link } from "react-router-dom";
+import PageLink from "../PageLink";
 import ProjectStatus from "./ProjectStatus";
-import ProjectTechStack from "./ProjectTechStack";
 import ProjectButtons from "./ProjectButtons";
+import ProjectMedia from "./ProjectMedia";
+import Flow from "./Flow";
 import { useLanguage } from "../../context/LanguageContext";
 
-// Card de vista rápida — solo lo esencial: título, estado, imagen,
-// resumen corto, tecnologías principales y botones de acción.
+// Tarjeta de un proyecto del rack. El cable llega al puerto de la derecha.
 // Todo el detalle técnico vive en el Case Study (/projects/:slug).
-export default function ProjectCard({ project, labels }) {
+export default function ProjectCard({ project, index, labels }) {
   const { path } = useLanguage();
-  const { slug, title, status, image, imageFit, featured, summary, tech, links } = project;
+  const { slug, title, status, summary, links, flow } = project;
 
   return (
-    <article className={`card project-card reveal ${featured ? "project-card--featured" : ""}`}>
-      <div className="project-card__head">
-        <Link to={path(`/projects/${slug}`)} className="project-card__title-link">
-          <h3>{title}</h3>
-        </Link>
+    <article className={`unit rk-c${index}`} id={`project-${slug}`}>
+      <ProjectMedia project={project} />
+      <div className="unit__text">
         <ProjectStatus status={status} />
+        <h3>
+          <PageLink to={path(`/projects/${slug}`)}>{title}</PageLink>
+        </h3>
+        <p className="unit__summary">{summary}</p>
+        <Flow steps={flow} />
+        <ProjectButtons slug={slug} title={title} links={links} labels={labels} />
       </div>
-
-      {image && (
-        <div
-          className={`project-card__image ${
-            imageFit === "cover" ? "project-card__image--cover" : ""
-          }`}
-        >
-          <img src={image} alt={title} loading="lazy" />
-        </div>
-      )}
-
-      <p className="project-card__summary">{summary}</p>
-
-      <ProjectTechStack tech={tech} />
-
-      <ProjectButtons slug={slug} links={links} labels={labels} variant="card" />
+      <span className="unit__port" data-port aria-hidden="true">
+        <i style={{ "--i": index }} />
+      </span>
     </article>
   );
 }

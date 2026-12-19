@@ -1,47 +1,87 @@
-/* ---------- PROJECT CARD (nuevos elementos) ---------- */
-.project-card__title-link {
-  color: inherit;
+/* ---------- PROYECTOS DEL RACK ---------- */
+.projects { --lanes: clamp(2.9rem, 8.5vw, 8rem); position: relative; padding-top: clamp(7rem, 13vw, 12rem); }
+.projects__grid { display: grid; grid-template-columns: minmax(0, 1fr) var(--lanes); }
+.projects__grid > h2 { grid-column: 1 / -1; position: relative; z-index: 2; margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
+.projects__cards { display: grid; gap: clamp(1.75rem, 4vw, 3.5rem); }
+
+/* Cada tarjeta es el frente de un equipo: cuerpo claro, media empotrada, puerto. */
+.unit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(0.7rem, 1.4vw, 1.25rem);
+  padding-right: clamp(2.6rem, 6vw, 5.5rem);
+  border-radius: clamp(1rem, 2vw, 1.6rem);
+  background: linear-gradient(var(--body-top), color-mix(in oklab, var(--body-top) 72%, var(--body-front)));
+  box-shadow:
+    inset 0 1px 0 var(--body-edge),
+    inset 0 -2px 0 color-mix(in oklab, var(--body-side) 55%, transparent),
+    0 1.5rem 2.5rem -1.25rem color-mix(in oklab, var(--cast) 42%, transparent);
 }
-.project-card__title-link:hover h3 {
-  color: var(--moss-bright);
+.unit__text { align-self: center; padding-block: clamp(0.5rem, 2vw, 1.75rem); }
+.unit h3 { margin-top: 0.7rem; }
+.unit h3 a, .panel h3 a { text-decoration: none; }
+.unit h3 a:hover, .panel h3 a:hover { text-decoration: underline; }
+.unit__summary { margin-top: 0.9rem; color: var(--ink-dim); }
+.unit .actions { margin-top: 1.6rem; }
+
+.unit__port {
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: clamp(1.5rem, 2.6vw, 2.4rem);
+  height: clamp(2.2rem, 3.6vw, 3.3rem);
+  translate: 0 -50%;
+  border-radius: 0.45rem 0 0 0.45rem;
+  background: var(--panel);
+  box-shadow: inset 2px 2px 5px #000, -1px 0 0 var(--body-edge);
 }
-.project-card__summary {
-  color: var(--cream-dim);
-  font-size: var(--fs-sm);
-  line-height: 1.6;
+.unit__port i { position: absolute; left: 50%; bottom: calc(100% + 0.55rem); width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--c); opacity: 0.35; }
+/* El LED enciende justo cuando llega el paquete (74% del recorrido). */
+.projects[data-running] .unit__port i { animation: arrive 5.4s linear calc(var(--i) * 1.3s) infinite; }
+@keyframes arrive { 0%, 73% { opacity: 0.35; scale: 1; } 75% { opacity: 1; scale: 1.5; } 92%, 100% { opacity: 0.35; scale: 1; } }
+
+/* ---------- MEDIA ---------- */
+.media { display: grid; place-items: center; min-height: clamp(13rem, 25vw, 25rem); overflow: hidden; border-radius: clamp(0.6rem, 1.2vw, 0.9rem); }
+.media--dark { background: #0e1117; }
+.media--light { background: #fff; }
+.media img { width: auto; max-width: 62%; max-height: 62%; height: auto; object-fit: contain; }
+.media--light img { max-height: clamp(9rem, 18vw, 18rem); }
+.media--cover img { width: 100%; max-width: none; height: 100%; max-height: none; object-fit: cover; }
+.media--mosaic { grid-template-columns: 1fr 1fr; place-items: stretch; gap: 2px; background: color-mix(in oklab, var(--mosaic) 70%, #000); --mosaic: light-dark(#2457f5, #17595a); color: #fff; }
+.media--mosaic li { display: grid; align-content: end; padding: clamp(0.8rem, 1.6vw, 1.5rem); background: var(--mosaic); font-size: clamp(1.15rem, 0.9rem + 1.1vw, 2rem); line-height: 1.1; letter-spacing: -0.03em; }
+.media--mosaic li:nth-child(3n + 2) { background: color-mix(in oklab, var(--mosaic) 86%, #000); }
+.media--mosaic li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+@media (max-width: 760px) {
+  .unit { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-right: clamp(0.7rem, 1.4vw, 1.25rem); }
+  .unit__text { padding: 0.5rem 1.9rem 0.9rem 0.4rem; }
 }
 
-/* ---------- TECH BADGE ---------- */
-.tech-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  padding: 0.28rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--cream-dim);
-  white-space: nowrap;
-}
-.tech-badge__icon {
-  font-size: 0.95em;
-  color: var(--moss-bright);
-  flex-shrink: 0;
-}
+/* ---------- FLUJO ---------- */
+.flow { display: flex; flex-wrap: wrap; gap: 0.45rem 0; margin-top: 1.4rem; font-size: var(--fs-sm); font-weight: 500; }
+.flow li { display: flex; align-items: center; }
+.flow li:not(:last-child)::after { content: ""; width: clamp(0.8rem, 1.2vw, 1.25rem); height: 2px; margin-inline: 0.5rem; border-radius: 2px; background: var(--c, var(--accent)); }
 
-/* ---------- PROJECT BUTTONS ---------- */
-.project-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: auto;
-  padding-top: 0.4rem;
+/* ---------- MÁS PROYECTOS (patch panel) ---------- */
+.more .h3 { margin-bottom: 1.5rem; }
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  overflow: hidden;
+  border-radius: clamp(1rem, 2vw, 1.6rem);
+  background: var(--body-top);
+  box-shadow: 0 1.5rem 2.5rem -1.25rem color-mix(in oklab, var(--cast) 42%, transparent);
 }
-.project-buttons svg {
-  font-size: 0.95em;
-}
-.btn--sm {
-  font-size: var(--fs-xs);
-  padding: 0.5rem 0.85rem;
-}
+.panel > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; padding: clamp(1.1rem, 2.2vw, 1.9rem); box-shadow: 0 0 0 0.5px var(--line); }
+.panel h3 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+.panel__summary { margin-top: 0.7rem; font-size: var(--fs-sm); color: var(--ink-dim); }
+.panel__tech { margin-top: 0.6rem; font-size: var(--fs-sm); }
+.panel .actions { gap: 0 1.25rem; margin-top: 0.35rem; }
+.jack { flex: none; }
+.jack__plate { fill: var(--body-front); stroke: var(--body-side); }
+.jack__hole { fill: var(--panel); }
+.jack__pins { stroke: var(--contact); stroke-width: 1.6; }
+.jack__led { fill: var(--led); }
+.jack__led--off { fill: var(--body-side); }

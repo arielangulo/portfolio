@@ -1,12 +1,10 @@
-import TechBadge from "./TechBadge";
-
 export default function ProjectTechStack({ tech }) {
-  if (!tech || tech.length === 0) return null;
+  if (!tech?.length) return null;
   return (
-    <div className="tag-row">
-      {tech.map((t) => (
-        <TechBadge key={t} name={t} />
+    <ul className="tags">
+      {tech.map((name) => (
+        <li key={name}>{name}</li>
       ))}
-    </div>
+    </ul>
   );
 }
