@@ -26,8 +26,11 @@ for (const route of routes) {
     `<meta property="og:description" content="${esc(s.description)}" />`,
     `<meta property="og:url" content="${s.canonical}" />`,
     `<meta property="og:image" content="${s.image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(s.imageAlt)}" />`,
     `<meta property="og:locale" content="${s.lang === "es" ? "es_CR" : "en_US"}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<script type="application/ld+json">${JSON.stringify(personJsonLd())}</script>`,
   ].join("\n    ");
 

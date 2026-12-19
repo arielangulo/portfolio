@@ -45,7 +45,8 @@ export function seoFor(path) {
       en: SITE_URL + toEn(path),
       es: SITE_URL + toEs(path),
     },
-    image: SITE_URL + meta.photo,
+    image: SITE_URL + "/og-image.png",
+    imageAlt: `${meta.fullName}, ${content.en.profile.role.replace(/\.$/, "")}`,
   };
 }
 
