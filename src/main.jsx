@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./styles/global.css";
 import "./styles/layout.css";
+import "./styles/rack.css";
 import "./styles/project.css";
 import "./styles/caseStudy.css";
 import App from "./App.jsx";

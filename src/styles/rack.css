@@ -1,0 +1,64 @@
+/* ---------- ESCENARIO DEL RACK ---------- */
+.stage { position: relative; width: var(--stage-w); justify-self: end; }
+.stage__svg { width: 100%; height: auto; overflow: hidden; }
+.stage__svg--tall { display: none; }
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s linear; touch-action: pan-y; }
+.stage[data-live] .stage__canvas { opacity: 1; }
+/* Con el 3D activo, el SVG queda solo en la franja de abajo: las dos versiones se
+   funden ahí y los cables siguen en la página sin costura. */
+.stage[data-live] .stage__svg { animation: handover 0.5s step-end both; }
+.stage__canvas { mask-image: linear-gradient(#000 93%, transparent 99%); }
+@keyframes handover { to { mask-image: linear-gradient(transparent 92%, #000 97%); } }
+@media (max-width: 699px) {
+  .stage__svg--wide { display: none; }
+  .stage__svg--tall { display: block; }
+}
+
+/* ---------- PIEZAS (SVG) ---------- */
+.rk-c0 { --c: var(--c0); } .rk-c1 { --c: var(--c1); } .rk-c2 { --c: var(--c2); } .rk-c3 { --c: var(--c3); } .rk-c4 { --c: var(--c4); }
+.rk-shadow { fill: var(--cast); opacity: 0.3; }
+.rk-top, .rk-front, .rk-side { stroke-width: 9; stroke-linejoin: round; }
+.rk-top { fill: var(--body-top); stroke: var(--body-top); }
+.rk-front { fill: var(--body-front); stroke: var(--body-front); }
+.rk-side { fill: var(--body-side); stroke: var(--body-side); }
+.rk-edge { fill: none; stroke: var(--body-edge); stroke-width: 3; stroke-linejoin: round; opacity: 0.8; }
+.rk-panel { fill: var(--panel); stroke: var(--panel); stroke-width: 4; stroke-linejoin: round; }
+.rk-port { fill: var(--port); }
+.rk-contact { fill: var(--contact); }
+.rk-vent, .rk-grille { fill: var(--vent); }
+.rk-led { fill: var(--c, var(--led)); }
+.rk-led--dim { fill: var(--contact); opacity: 0.45; }
+.rk-label, .rk-specs { font-family: var(--font); }
+.rk-label { fill: var(--ink); font-weight: 500; letter-spacing: -0.03em; }
+.rk-specs { fill: var(--ink-dim); font-weight: 450; white-space: pre; }
+.rk-cable, .rk-cable-light, .rk-cable-shadow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rk-cable { stroke: var(--c); }
+.rk-cable--edge { stroke: color-mix(in oklab, var(--c) 84%, #000); }
+.rk-cable-light { stroke: #fff; opacity: 0.26; }
+.rk-cable-shadow { stroke: var(--cast); opacity: 0.2; }
+.rk-plug-top { fill: color-mix(in oklab, var(--c) 88%, #fff); }
+.rk-plug-front { fill: var(--c); }
+.rk-plug-side { fill: color-mix(in oklab, var(--c) 78%, #000); }
+
+/* ---------- CABLES POR LA PÁGINA ---------- */
+.wires { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.wires .rk-cable, .wires .rk-cable-light, .wires .rk-cable-shadow { stroke-linecap: butt; }
+.wires svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.packet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #fff);
+  box-shadow: 0 0 10px 1px light-dark(#ffffffa0, #ffe1bd90);
+  opacity: 0;
+  offset-rotate: auto;
+  will-change: offset-distance;
+}
+.projects[data-running] .packet { animation: travel 5.4s linear calc(var(--i) * 1.3s) infinite; }
+@keyframes travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  3% { opacity: 1; }
+  74% { opacity: 1; }
+  76%, 100% { offset-distance: 100%; opacity: 0; }
+}
