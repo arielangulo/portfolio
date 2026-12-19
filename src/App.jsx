@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
 import Nav from "./components/Nav";
@@ -23,11 +23,19 @@ function Home() {
   return (
     <>
       <Hero />
-      <Projects />
-      <About />
-      <Experience />
-      <Skills />
-      <Contact />
+      {/* Nada suspende: cada límite hace que React hidrate esa parte en una tarea
+          aparte, así la carga no bloquea el teléfono de un solo golpe. */}
+      <Suspense>
+        <Projects />
+      </Suspense>
+      <Suspense>
+        <About />
+        <Experience />
+      </Suspense>
+      <Suspense>
+        <Skills />
+        <Contact />
+      </Suspense>
     </>
   );
 }

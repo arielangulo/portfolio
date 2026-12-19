@@ -18,7 +18,9 @@ function whenTouched(cb) {
     off();
     cb();
   };
-  GESTURES.forEach((g) => window.addEventListener(g, run, { passive: true }));
+  // Si ya hizo scroll antes de que React hidratara esta parte, no espera otro.
+  if (window.scrollY > 0) cb();
+  else GESTURES.forEach((g) => window.addEventListener(g, run, { passive: true }));
   return off;
 }
 
@@ -101,7 +103,10 @@ export default function RackStage({ units, slugs }) {
       mount();
     };
 
-    let cancel = tall.matches ? whenTouched(() => (cancel = whenIdle(mount))) : whenIdle(mount);
+    const cancels = [];
+    const start = () => cancels.push(whenIdle(mount));
+    if (tall.matches) cancels.push(whenTouched(start));
+    else start();
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       sync();
@@ -112,7 +117,7 @@ export default function RackStage({ units, slugs }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", sync);
     return () => {
-      cancel();
+      cancels.forEach((off) => off());
       io.disconnect();
       offTheme();
       tall.removeEventListener("change", remount);

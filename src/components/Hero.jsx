@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { meta, content } from "../data/content";
 import { useLanguage } from "../context/LanguageContext";
 import RackStage from "../rack/RackStage";
@@ -27,7 +28,9 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <RackStage units={rackUnits(racked)} slugs={racked.map((p) => p.slug)} />
+      <Suspense>
+        <RackStage units={rackUnits(racked)} slugs={racked.map((p) => p.slug)} />
+      </Suspense>
     </section>
   );
 }

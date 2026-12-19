@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import { buildRack } from "./layout";
 import { CableBody } from "./RackSvg";
 import { TALL_QUERY } from "./RackStage";
@@ -53,7 +53,10 @@ export default function Wires({ count }) {
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setGeo(measure(section, count)));
+      frame = requestAnimationFrame(() => {
+        const next = measure(section, count);
+        startTransition(() => setGeo(next));
+      });
     };
     update();
     const ro = new ResizeObserver(update);
