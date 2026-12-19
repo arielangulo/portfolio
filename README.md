@@ -1,25 +1,34 @@
-# Ariel Angulo — Portfolio
+# Ariel Angulo Méndez — Portfolio
 
-Personal portfolio site for Ariel Angulo, I am a Computer Science student in Costa Rica focused on cloud infrastructure.
+Personal site of Ariel Angulo Méndez, Computer Science Engineer and Cloud Services Engineer at Akamai, based in Costa Rica.
 
-**Live site:** https://personal-portfolio-omega-ten-78.vercel.app
-
-## About
-
-I'm finishing my degree in Computer Science Engineering, currently interning at NIC Costa Rica, and working towards the AWS Solutions Architect – Associate certification (SAA-C03). My background is in networking and infrastructure automation, and I'm moving towards cloud engineering.
-
-This site covers my profile, experience, projects — including the crix.cr institutional site and a CDN traffic analysis pilot built with Akvorado — technical skills, and certifications in progress.
+**Live site:** https://www.arielangulo.com
 
 ## Built with
 
-- **React + Vite** — static site, no backend
-- **@tsparticles** — the connected-node network animation in the hero
-- **Bootstrap** utilities for layout
-- Custom design system (dark carbon background, moss green accents)
-- Bilingual (Spanish / English) with a language toggle in the nav
+- **React + Vite**, prerendered to static HTML for every route in English (`/`) and Spanish (`/es`)
+- **Three.js** for the 3D rack in the hero, loaded after the page. Without WebGL, or with reduced motion, the prerendered SVG of the same rack stays in place
+- **Host Grotesk**, self-hosted
+- Light and dark themes: they follow the system, and the nav button overrides it
+
+## Structure
+
+- `src/data/content.js`: all the text, projects and links. Start here to edit the site; the template for a new project is at the top
+- `src/rack/`: the rack. `layout.js` holds the geometry shared by the static SVG, the 3D scene and the cables that run down the page
+- `src/styles/tokens.css`: colors and type sizes for both themes
+- `scripts/prerender.mjs` and `src/seo.js`: static HTML, metadata, sitemap
+
+The first three projects with `featured: true` are shown as devices in the rack, each with a cable to its card. The rest go to "More projects".
+
+## Commands
+
+```bash
+npm run dev
+npm run build
+```
 
 ## Contact
 
 - Email: arielangulomendez@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ariel-angulo-mendez/
+- LinkedIn: https://www.linkedin.com/in/ariel-angulo-mendez
 - GitHub: https://github.com/arielangulo
