@@ -8,32 +8,21 @@ export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <span className="section-tag"><span className="section-num">02</span>{ui.sections.experience}</span>
-          <span className="section-rule" />
-        </div>
-        <ul className="timeline">
-          {experience.map((item, i) => (
-            <li className="timeline__item reveal" key={i}>
-              <div className="timeline__marker" aria-hidden="true" />
-              <div className="timeline__content">
-                <div className="timeline__head">
-                  <h3>{item.role}</h3>
-                  <span className="timeline__period">{item.period}</span>
-                </div>
-                <p className="timeline__org">{item.org}</p>
+        <h2>{ui.sections.experience}</h2>
+        <ol className="jobs">
+          {experience.map((item) => (
+            <li key={item.org}>
+              <div>
+                <h3>{item.org}</h3>
+                <p className="jobs__period">{item.period}</p>
+              </div>
+              <div>
+                <p className="jobs__role">{item.role}</p>
                 <p>{item.description}</p>
-                <div className="tag-row">
-                  {item.tags.map((t) => (
-                    <span className="tag" key={t}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
               </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

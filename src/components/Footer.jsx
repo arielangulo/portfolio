@@ -1,17 +1,13 @@
-import { meta, content } from "../data/content";
-import { useLanguage } from "../context/LanguageContext";
+import { meta } from "../data/content";
 
+// Sin año: el HTML viene prerenderizado, y un año calculado en el navegador
+// dejaría de coincidir (error de hidratación) al pasar el 1 de enero.
 export default function Footer() {
-  const { lang } = useLanguage();
-  const { ui } = content[lang];
-
   return (
     <footer className="footer">
-      <div className="container footer__inner">
-        <span>
-          © {new Date().getFullYear()} {meta.fullName}
-        </span>
-        <span className="footer__mono">{ui.footer.built}</span>
+      <div className="container">
+        <span>© {meta.fullName}</span>
+        <span>{meta.location}</span>
       </div>
     </footer>
   );
