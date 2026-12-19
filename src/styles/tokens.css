@@ -1,31 +1,53 @@
+/* Dos temas con los mismos nombres: porcelana (claro) y petróleo (oscuro).
+   Siguen al sistema; src/theme.js puede fijar uno cambiando el <meta>. */
 :root {
-  /* Color */
-  --bg: #14170F;
-  --bg-panel: #1B2016;
-  --bg-panel-raised: #212819;
-  --line: #2C3324;
-  --moss: #7C9473;
-  --moss-bright: #A8C398;
-  --moss-dim: #4E5F45;
-  --cream: #EDE8DA;
-  --cream-dim: #B9B7A9;
-  --muted: #8B9186;
-  --amber-flag: #D9A867;
+  color-scheme: light dark;
 
-  /* Type */
-  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --bg: light-dark(#e1e4ea, #05191c);
+  --surface: light-dark(#f7f8fa, #0b262a);
+  --sunken: light-dark(#d3d8e1, #031215);
+  --ink: light-dark(#15171c, #f3eee6);
+  --ink-dim: light-dark(#474d5b, #b3c6c3);
+  --line: light-dark(#c3c9d5, #1d4247);
+  --accent: light-dark(#b53300, #f0a06a);
 
-  --fs-2xl: clamp(2.6rem, 5vw + 1rem, 5rem);
-  --fs-xl: clamp(1.8rem, 2.4vw + 1rem, 2.6rem);
-  --fs-lg: clamp(1.3rem, 1.2vw + 1rem, 1.6rem);
-  --fs-md: 1.05rem;
-  --fs-sm: 0.92rem;
-  --fs-xs: 0.78rem;
+  /* Cables: uno por equipo, más dos neutros para los enlaces */
+  --c0: light-dark(#ff5a1f, #d97a3d);
+  --c1: light-dark(#2457f5, #3fa39c);
+  --c2: light-dark(#ffb300, #efe6d6);
+  --c3: light-dark(#f7f8fa, #7d4a2b);
+  --c4: light-dark(#22252d, #21555a);
 
-  /* Layout */
-  --maxw: 1180px;
-  --gap: clamp(1.5rem, 4vw, 3rem);
-  --radius: 3px;
+  /* Equipos */
+  --body-top: light-dark(#f8f8f9, #1b4348);
+  --body-front: light-dark(#e6e8ed, #12343a);
+  --body-side: light-dark(#c2c6d0, #0a2327);
+  --body-edge: light-dark(#ffffff, #4f7f80);
+  --panel: light-dark(#15171d, #020c0e);
+  --port: light-dark(#31353f, #1d3033);
+  --contact: light-dark(#c9a45a, #e79a5e);
+  --vent: light-dark(#9aa1b0, #04171a);
+  --led: light-dark(#3fcf72, #ffb27a);
+  --cast: light-dark(#3c4663, #000000);
+
+  /* Franja de contacto */
+  --band: light-dark(#ff5a1f, #0b262a);
+  --band-ink: light-dark(#15171c, #f3eee6);
+  --band-mail: light-dark(#15171c, #f0a06a);
+
+  --font: "Host Grotesk Variable", "Host Fallback", "Segoe UI", sans-serif;
+
+  --fs-2xl: clamp(2.25rem, 1.35rem + 3.4vw, 4.5rem);
+  --fs-xl: clamp(1.6rem, 1.25rem + 1.3vw, 2.4rem);
+  --fs-lg: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --fs-md: 1.0625rem;
+  --fs-sm: 0.9375rem;
+
+  --gutter: clamp(1rem, 4vw, 3.75rem);
+  --section: clamp(5rem, 10vw, 9.5rem);
+  --nav-h: 4.5rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }

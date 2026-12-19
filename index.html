@@ -2,17 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e1e4ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#05191c" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Antes de pintar: aplica el tema elegido con el botón, si hay uno.
+      try {
+        const chosen = localStorage.getItem("color-scheme");
+        if (chosen) {
+          document.querySelector('meta[name="color-scheme"]').content = chosen;
+          for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = chosen === "dark" ? "#05191c" : "#e1e4ea";
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ariel Angulo Méndez — cloud and networking in Costa Rica." />
     <link rel="canonical" href="https://www.arielangulo.com/" />
     <!--seo-->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/node_modules/@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>Ariel Angulo Méndez · Cloud &amp; Networking</title>
   </head>
   <body>
