@@ -19,28 +19,40 @@ function measure(section, count) {
   if (!s.width || !r.width) return null;
   const rack = buildRack(count, window.matchMedia(TALL_QUERY).matches ? "tall" : "wide");
   const w = Math.max(6, rack.cableWidth * s.width);
-  const gap = w * 1.75;
   const top = s.bottom - r.top - 0.5;
   const bend = Math.min(w * 1.9, 24);
   const gutter = section.querySelector("[data-gutter]").getBoundingClientRect();
-  const lane0 = gutter.left - r.left + (gutter.width - gap * (count - 1)) / 2;
+  const boxes = ports.map((port) => port.getBoundingClientRect());
+  let gap = w * 1.75;
+  let lane0 = gutter.left - r.left + (gutter.width - gap * (count - 1)) / 2;
+  let depth = 0.55; // cuánto del puerto queda libre a la izquierda del conector
+  // Hasta dónde llega el cable: el resto, hasta el puerto, lo cubre el conector.
+  const tip = (p) => p.left - r.left + p.width * depth + w * 1.6;
+  // En un teléfono el margen es angosto y el primer cable no tiene lugar para
+  // doblar: entra más en el puerto y los carriles se corren hacia el borde.
+  const lack = () => Math.max(...boxes.map(tip)) + bend + w * 0.3 - lane0;
+  if (lack() > 0) {
+    depth = 0.3;
+    gap = w * 1.6;
+    lane0 = Math.min(lane0 + Math.max(0, lack()), r.width - w * 1.1 - gap * (count - 1));
+  }
 
   return {
     w,
-    wires: ports.map((port, i) => {
-      const p = port.getBoundingClientRect();
+    wires: boxes.map((p, i) => {
       const x0 = s.left - r.left + rack.exits[i] * s.width;
       const lane = lane0 + i * gap;
       const bus = top + w * 2.2 + (count - 1 - i) * gap;
       const y = p.top - r.top + p.height / 2;
-      const x1 = p.left - r.left + p.width * 0.55;
+      const x1 = tip(p);
       const f = (v) => v.toFixed(1);
       const dir = lane > x0 ? 1 : -1;
       const b = Math.min(bend, Math.abs(lane - x0) / 2);
+      const e = Math.min(bend, Math.max(0, lane - x1)); // nunca se pasa del puerto
       const path = (from) =>
           `M${f(x0)} ${f(from)}V${f(bus - b)}Q${f(x0)} ${f(bus)} ${f(x0 + dir * b)} ${f(bus)}` +
           `H${f(lane - dir * b)}Q${f(lane)} ${f(bus)} ${f(lane)} ${f(bus + b)}` +
-          `V${f(y - bend)}Q${f(lane)} ${f(y)} ${f(lane - bend)} ${f(y)}H${f(x1 + w * 1.6)}`;
+          `V${f(y - e)}Q${f(lane)} ${f(y)} ${f(lane - e)} ${f(y)}H${f(x1)}`;
       // La sombra va corrida hacia abajo: empieza más arriba para no dejar hueco.
       return { x0, top, bus, run: Math.abs(lane - x0), y, d: path(top), shadow: path(top - w * 0.5) };
     }),
@@ -79,8 +91,10 @@ function runWires(root, geo, state) {
     if (s.on) s.len = total;
     const len = Math.max(0, s.len);
     const p = s.len < 0 ? { x: c.x0, y: c.top + s.len } : path.getPointAtLength(len);
-    // Hacia dónde apunta el conector: se mide un poco atrás y adelante, así gira suave.
-    const a = path.getPointAtLength(Math.max(0, len - geo.w));
+    // Hacia dónde apunta el conector: se mide un poco atrás y adelante, así gira
+    // suave. Al llegar se mide cada vez más cerca, para que entre derecho.
+    const back = Math.max(0.5, Math.min(geo.w, total - len));
+    const a = path.getPointAtLength(Math.max(0, len - back));
     const b = path.getPointAtLength(Math.min(total, len + geo.w));
     const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
     plug.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
