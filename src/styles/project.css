@@ -39,7 +39,10 @@
 }
 .unit__port i { position: absolute; left: 50%; bottom: calc(100% + 0.55rem); width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--c); opacity: 0.35; }
 /* El LED enciende justo cuando llega el paquete (74% del recorrido). */
-.projects[data-running] .unit__port i { animation: arrive 5.4s linear calc(var(--i) * 1.3s) infinite; }
+.projects[data-running] .unit__port[data-on] i { animation: arrive 5.4s linear calc(var(--i) * 1.3s) infinite; }
+/* Un destello del color del cable al enchufarse. */
+.unit__port[data-on]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 3px var(--c), 0 0 1.5rem 0.25rem var(--c); opacity: 0; animation: plugged 0.7s ease-out; }
+@keyframes plugged { from { opacity: 1; } }
 @keyframes arrive { 0%, 73% { opacity: 0.35; scale: 1; } 75% { opacity: 1; scale: 1.5; } 92%, 100% { opacity: 0.35; scale: 1; } }
 
 /* ---------- MEDIA ---------- */

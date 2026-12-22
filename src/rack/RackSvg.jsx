@@ -110,7 +110,7 @@ function Cable({ cable, color }) {
   const d = line(cable.points);
   const w = CABLE_R * 2 * S;
   return (
-    <g className={`rk-line ${color}`} style={{ "--i": cable.color }}>
+    <g className={`rk-line ${color}`} style={{ "--i": cable.color }} data-drop={cable.end ? undefined : cable.from}>
       <path className="rk-cable-shadow" pathLength="1" d={line(cable.points.map(([x, , z]) => [x + 0.14, 0, z + 0.02]))} strokeWidth={w * 1.1} />
       <CableBody d={d} w={w} />
       <Plug at={cable.start} color="rk-plug" />
