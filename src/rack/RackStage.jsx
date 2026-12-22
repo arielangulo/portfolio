@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import RackSvg from "./RackSvg";
 import { isDark, onThemeChange } from "../theme";
+import { introDone } from "../intro";
 
 export const TALL_QUERY = "(max-width: 699px)";
 
@@ -104,7 +105,10 @@ export default function RackStage({ units, slugs }) {
     };
 
     const cancels = [];
-    const start = () => cancels.push(whenIdle(mount));
+    // El 3D entra cuando el SVG terminó de armarse: calza encima y no se nota.
+    let gone = false;
+    cancels.push(() => (gone = true));
+    const start = () => introDone().then(() => gone || cancels.push(whenIdle(mount)));
     if (tall.matches) cancels.push(whenTouched(start));
     else start();
     const io = new IntersectionObserver(([e]) => {

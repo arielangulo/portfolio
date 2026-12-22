@@ -23,6 +23,7 @@
 .rk-side { fill: var(--body-side); stroke: var(--body-side); }
 .rk-edge { fill: none; stroke: var(--body-edge); stroke-width: 3; stroke-linejoin: round; opacity: 0.8; }
 .rk-panel { fill: var(--panel); stroke: var(--panel); stroke-width: 4; stroke-linejoin: round; }
+.rk-trace { display: none; }
 .rk-port { fill: var(--port); }
 .rk-contact { fill: var(--contact); }
 .rk-vent, .rk-grille { fill: var(--vent); }
