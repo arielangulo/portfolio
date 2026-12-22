@@ -42,7 +42,11 @@
 .rk-plug-side { fill: color-mix(in oklab, var(--c) 78%, #000); }
 
 /* ---------- CABLES POR LA PÁGINA ---------- */
-.wires { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* El recorte de arriba deja que el conector asome desde el borde del hero. */
+.wires { position: absolute; inset: 0; z-index: 1; pointer-events: none; clip-path: inset(-1px -2rem 0); }
+/* --draw (0 a 1) es lo que lleva bajado cada cable; lo mueve Wires.jsx. */
+[data-wire]:not([data-on]) :is(.rk-cable, .rk-cable-light, .rk-cable-shadow) { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 0)); }
+[data-wire]:not([data-started]) { visibility: hidden; }
 .wires .rk-cable, .wires .rk-cable-light, .wires .rk-cable-shadow { stroke-linecap: butt; }
 .wires svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .packet {
@@ -56,7 +60,7 @@
   offset-rotate: auto;
   will-change: offset-distance;
 }
-.projects[data-running] .packet { animation: travel 5.4s linear calc(var(--i) * 1.3s) infinite; }
+.projects[data-running] .packet[data-on] { animation: travel 5.4s linear calc(var(--i) * 1.3s) infinite; }
 @keyframes travel {
   0% { offset-distance: 0%; opacity: 0; }
   3% { opacity: 1; }
