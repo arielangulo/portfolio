@@ -12,6 +12,25 @@ const line = (points) => `M${points.map((p) => pt(project(...p))).join("L")}`;
 const plane = (u, v, origin) =>
   `matrix(${[...u, ...v].map((x) => x.toFixed(4)).join(" ")} ${pt(project(...origin))})`;
 
+// Contorno del equipo en líneas. Solo se ve en la animación de entrada: se traza
+// en el piso, sube hasta la altura del equipo y le marca el lugar.
+function Trace({ d }) {
+  const x0 = d.left;
+  const x1 = d.left + d.w;
+  const z0 = d.front - d.d;
+  const z1 = d.front;
+  const loop = (y) => poly([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]);
+  return (
+    <g className={`rk-trace rk-c${d.i}`}>
+      <path d={loop(0)} pathLength="1" />
+      <path className="rk-trace-top" d={loop(DEVICE_H)} style={{ "--rise": `${-n(project(0, DEVICE_H, 0)[1])}px` }} />
+      {[[x0, z1], [x1, z1], [x1, z0]].map(([x, z]) => (
+        <path key={`${x} ${z}`} className="rk-trace-post" d={line([[x, 0, z], [x, DEVICE_H, z]])} pathLength="1" />
+      ))}
+    </g>
+  );
+}
+
 function Device({ d, unit, id }) {
   const x0 = d.left;
   const x1 = d.left + d.w;
@@ -33,28 +52,31 @@ function Device({ d, unit, id }) {
   }).join("");
 
   return (
-    <g className="rk-device">
+    <g className="rk-device" style={{ "--i": d.i }}>
       <path className="rk-shadow" d={poly([x0 + 0.1, 0, z0], [x1 + 0.75, 0, z0 - 0.15], [x1 + 0.75, 0, z1 - 0.2], [x1, 0, z1 + 0.25], [x0, 0, z1 + 0.25])} filter={`url(#${id}-blur)`} />
-      <path className="rk-front" d={poly([x0, 0, z1], [x1, 0, z1], [x1, H, z1], [x0, H, z1])} />
-      <path className="rk-side" d={poly([x1, 0, z1], [x1, 0, z0], [x1, H, z0], [x1, H, z1])} />
-      <path className="rk-top" d={poly([x0, H, z1], [x1, H, z1], [x1, H, z0], [x0, H, z0])} />
-      <path className="rk-edge" d={line([[x0, H, z1], [x1, H, z1], [x1, H, z0]])} />
-      <rect transform={plane(AXIS.x, AXIS.z, [x0 + GRILLE.inset, H, z0 + GRILLE.inset])} width={n(grilleCols(d.w) * GRILLE.step)} height={n(GRILLE.depth * GRILLE.step)} fill={`url(#${id}-grille)`} />
-      <path className="rk-panel" d={panel(x0 + 0.24, x1 - 0.24, 0.18, H - 0.18)} />
-      <path className="rk-port" d={ports} />
-      <path className="rk-contact" d={contacts} />
-      <path className="rk-vent" d={vents} />
-      {cols.map((c, i) => {
-        const [cx, cy] = project(c, H - 0.235, z1);
-        return i % 3 === 1 ? <circle key={c} className="rk-led" cx={n(cx)} cy={n(cy)} r="2.6" /> : null;
-      })}
-      {[0, 1, 2].map((i) => {
-        const [cx, cy] = project(x1 - 0.78 + i * 0.18, mid, z1);
-        return <circle key={i} className={i ? "rk-led rk-led--dim" : `rk-led rk-c${d.i}`} cx={n(cx)} cy={n(cy)} r="5" />;
-      })}
-      <g transform={plane(AXIS.x, AXIS.z, [x0 + 0.34, H, z1 - 0.34])}>
-        <text className="rk-label" y={unit.specs ? -34 : 0} fontSize={unit.size}>{unit.label}</text>
-        {unit.specs && <text className="rk-specs" fontSize="23">{unit.specs}</text>}
+      <Trace d={d} />
+      <g className="rk-unit">
+        <path className="rk-front" d={poly([x0, 0, z1], [x1, 0, z1], [x1, H, z1], [x0, H, z1])} />
+        <path className="rk-side" d={poly([x1, 0, z1], [x1, 0, z0], [x1, H, z0], [x1, H, z1])} />
+        <path className="rk-top" d={poly([x0, H, z1], [x1, H, z1], [x1, H, z0], [x0, H, z0])} />
+        <path className="rk-edge" d={line([[x0, H, z1], [x1, H, z1], [x1, H, z0]])} />
+        <rect transform={plane(AXIS.x, AXIS.z, [x0 + GRILLE.inset, H, z0 + GRILLE.inset])} width={n(grilleCols(d.w) * GRILLE.step)} height={n(GRILLE.depth * GRILLE.step)} fill={`url(#${id}-grille)`} />
+        <path className="rk-panel" d={panel(x0 + 0.24, x1 - 0.24, 0.18, H - 0.18)} />
+        <path className="rk-port" d={ports} />
+        <path className="rk-contact" d={contacts} />
+        <path className="rk-vent" d={vents} />
+        {cols.map((c, i) => {
+          const [cx, cy] = project(c, H - 0.235, z1);
+          return i % 3 === 1 ? <circle key={c} className="rk-led" style={{ "--n": i }} cx={n(cx)} cy={n(cy)} r="2.6" /> : null;
+        })}
+        {[0, 1, 2].map((i) => {
+          const [cx, cy] = project(x1 - 0.78 + i * 0.18, mid, z1);
+          return <circle key={i} className={i ? "rk-led rk-led--dim" : `rk-led rk-c${d.i}`} style={{ "--n": d.count + i }} cx={n(cx)} cy={n(cy)} r="5" />;
+        })}
+        <g transform={plane(AXIS.x, AXIS.z, [x0 + 0.34, H, z1 - 0.34])}>
+          <text className="rk-label" y={unit.specs ? -34 : 0} fontSize={unit.size}>{unit.label}</text>
+          {unit.specs && <text className="rk-specs" fontSize="23">{unit.specs}</text>}
+        </g>
       </g>
     </g>
   );
@@ -77,9 +99,9 @@ function Plug({ at: [x, y, z], color }) {
 export function CableBody({ d, w }) {
   return (
     <>
-      <path className="rk-cable rk-cable--edge" d={d} strokeWidth={w} />
-      <path className="rk-cable" d={d} strokeWidth={w * 0.72} transform={`translate(${-w * 0.07} ${-w * 0.07})`} />
-      <path className="rk-cable-light" d={d} strokeWidth={w * 0.2} transform={`translate(${-w * 0.15} ${-w * 0.13})`} />
+      <path className="rk-cable rk-cable--edge" pathLength="1" d={d} strokeWidth={w} />
+      <path className="rk-cable" pathLength="1" d={d} strokeWidth={w * 0.72} transform={`translate(${-w * 0.07} ${-w * 0.07})`} />
+      <path className="rk-cable-light" pathLength="1" d={d} strokeWidth={w * 0.2} transform={`translate(${-w * 0.15} ${-w * 0.13})`} />
     </>
   );
 }
@@ -88,11 +110,11 @@ function Cable({ cable, color }) {
   const d = line(cable.points);
   const w = CABLE_R * 2 * S;
   return (
-    <g className={color}>
-      <path className="rk-cable-shadow" d={line(cable.points.map(([x, , z]) => [x + 0.14, 0, z + 0.02]))} strokeWidth={w * 1.1} />
+    <g className={`rk-line ${color}`} style={{ "--i": cable.color }}>
+      <path className="rk-cable-shadow" pathLength="1" d={line(cable.points.map(([x, , z]) => [x + 0.14, 0, z + 0.02]))} strokeWidth={w * 1.1} />
       <CableBody d={d} w={w} />
-      <Plug at={cable.start} color={color} />
-      {cable.end && <Plug at={cable.end} color={color} />}
+      <Plug at={cable.start} color="rk-plug" />
+      {cable.end && <Plug at={cable.end} color="rk-plug rk-plug--end" />}
     </g>
   );
 }

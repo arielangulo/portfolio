@@ -6,6 +6,7 @@ import "./styles/layout.css";
 import "./styles/rack.css";
 import "./styles/project.css";
 import "./styles/caseStudy.css";
+import "./styles/intro.css";
 import App from "./App.jsx";
 
 const tree = (

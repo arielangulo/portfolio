@@ -1,0 +1,61 @@
+/* ---------- ANIMACIÓN DE ENTRADA ----------
+   La portada se arma sola: se traza el lugar de cada equipo, el equipo baja,
+   prende los LEDs y los cables salen de los puertos hacia la página.
+   Vive bajo [data-intro] (lo pone index.html y lo quita src/intro.js). Todas las
+   animaciones terminan en el estado normal, así que quitarlo no cambia nada.
+   Tiempos: --i es el equipo (o el cable), --n el LED. */
+[data-intro] {
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --step: 0.2s;
+
+  /* Texto: el nombre sube desde su propia línea; lo demás lo sigue. */
+  & .hero h1 span { animation: in-line 0.9s var(--out) both; }
+  & .hero h1 span + span { animation-delay: 0.09s; }
+  & :is(.hero__role, .hero__tagline, .hero__actions) { animation: in-rise 0.8s var(--out) 0.3s both; }
+  & .hero__tagline { animation-delay: 0.38s; }
+  & .hero__actions { animation-delay: 0.46s; }
+  & .nav__inner { animation: in-fade 0.6s linear 0.3s both; }
+
+  /* Equipos. Arriba el dibujo puede salirse de su cuadro: de ahí bajan. */
+  & .stage__svg { overflow: visible; clip-path: inset(-30% 0 0); }
+  & .rk-trace {
+    display: block;
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 4;
+    stroke-linejoin: round;
+    animation: in-out 0.3s linear calc(var(--i) * var(--step) + 0.85s) both;
+  }
+  & .rk-trace path { stroke-dasharray: 1; animation: in-draw 0.5s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--i) * var(--step)) both; }
+  & .rk-trace .rk-trace-top { stroke-dasharray: none; animation: in-extrude 0.45s var(--out) calc(var(--i) * var(--step) + 0.4s) both; }
+  & .rk-trace .rk-trace-post { animation: in-draw 0.45s var(--out) calc(var(--i) * var(--step) + 0.4s) both; }
+  & .rk-unit { animation: in-drop 0.75s var(--out) calc(var(--i) * var(--step) + 0.55s) both; }
+  & .rk-shadow { animation: in-shadow 0.6s ease-out calc(var(--i) * var(--step) + 0.6s) both; }
+  & .rk-led { animation: in-blink 0.36s linear calc(var(--i) * var(--step) + 1s + var(--n) * 0.025s) both; }
+
+  /* Cables: los tres que bajan a la página y después los enlaces entre equipos. */
+  & .rk-line { --at: calc(var(--i) * var(--step) + 1.05s); }
+  & .rk-line :is(.rk-cable, .rk-cable-light, .rk-cable-shadow) {
+    stroke-dasharray: 1;
+    animation: in-draw 0.85s cubic-bezier(0.5, 0, 0.2, 1) var(--at) both, in-hide 0.01s linear var(--at) backwards;
+  }
+  & .rk-plug { animation: in-plug 0.3s var(--out) calc(var(--at) - 0.12s) both; }
+  & .rk-plug--end { animation-delay: calc(var(--at) + 0.6s); }
+  & .wires { animation: in-wipe 0.6s ease-out 1.9s both; }
+}
+
+@keyframes in-line {
+  from { transform: translateY(calc(100% + 0.3em)); clip-path: inset(-0.15em -0.1em calc(100% + 0.15em)); }
+  to { transform: none; clip-path: inset(-0.15em -0.1em -0.15em); }
+}
+@keyframes in-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes in-fade { from { opacity: 0; } }
+@keyframes in-out { to { opacity: 0; } }
+@keyframes in-hide { from { visibility: hidden; } }
+@keyframes in-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes in-extrude { from { opacity: 0; transform: translateY(var(--rise)); } 20% { opacity: 1; } }
+@keyframes in-drop { from { opacity: 0; transform: translateY(-260px); } 35% { opacity: 1; } }
+@keyframes in-shadow { from { opacity: 0; } }
+@keyframes in-plug { from { opacity: 0; transform: translate(-34px, 20px); } }
+@keyframes in-blink { 0%, 45% { opacity: 0; } 20%, 30% { opacity: 1; } }
+@keyframes in-wipe { from { clip-path: inset(0 -2rem 100%); } to { clip-path: inset(0 -2rem 0); } }
